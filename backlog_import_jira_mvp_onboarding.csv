@@ -1,0 +1,40 @@
+Issue key,Issue Type,Summary,Description,Priority,Fix Version,Acceptance Criteria
+EPIC-01,Épica,Expediente digital y trazabilidad,Como institución quiero un expediente único para cada incorporación para eliminar pérdida documental y saber el estado del proceso.,Alta,MVP,
+US-001,Historia,Crear expediente desde invitación,Como analista de talento humano quiero crear un expediente e invitar al usuario por email/SMS para iniciar el trámite digital.,Alta,MVP,"Dado un usuario con datos mínimos, cuando creo la invitación, entonces se genera expediente en estado Invitado y se envía enlace con expiración."
+US-002,Historia,Autenticación por OTP,Como usuario quiero ingresar con código de un solo uso para acceder sin crear contraseña compleja.,Alta,MVP,"El sistema valida OTP, limita reintentos y registra acceso."
+US-003,Historia,Consentimiento de tratamiento de datos,Como usuario quiero entender y aceptar el tratamiento de mis datos para continuar legalmente.,Alta,MVP,"Debe registrar versión de política, fecha, IP/dispositivo y aceptación."
+US-004,Historia,Timeline de expediente,Como usuario quiero ver en qué estado está mi trámite para reducir incertidumbre.,Alta,MVP,"Muestra estados, fecha, responsable y próximo paso en lenguaje claro."
+EPIC-02,Épica,Captura de datos y modo asíncrono,Habilitar formularios guiados con autoguardado y operación ante conectividad irregular.,Alta,MVP,
+US-005,Historia,Formulario por secciones con autoguardado,Como usuario quiero completar datos por secciones para no perder avances.,Alta,MVP,Autoguarda local y servidor; permite continuar luego.
+US-006,Historia,Modo borrador offline/PWA,Como usuario con conectividad irregular quiero guardar avances y sincronizar después.,Alta,MVP,"Los datos no enviados quedan en cola, se sincronizan y muestran estado pendiente/enviado."
+US-007,Historia,Validaciones de campos en lenguaje simple,Como usuario quiero saber cómo corregir errores sin asistencia.,Media,MVP,Errores explican causa y acción concreta.
+EPIC-03,Épica,Gestión documental,"Digitalizar checklist, carga, observación y aprobación documental.",Alta,MVP,
+US-008,Historia,Checklist documental configurable,Como administrador quiero configurar documentos requeridos por tipo de cargo/contrato.,Alta,MVP,"Permite marcar obligatorio/opcional, formato, vigencia y dependencia validadora."
+US-009,Historia,Carga de documentos con reintentos,Como usuario quiero subir documentos aunque mi conexión falle temporalmente.,Alta,MVP,"Cola de carga con progreso, reintentos y mensajes de error recuperables."
+US-010,Historia,Prevalidación de formato y tamaño,Como sistema quiero validar archivos antes de enviarlos a revisión para reducir reproceso.,Alta,MVP,"Valida PDF/JPG/PNG, tamaño máximo, legibilidad básica y duplicados por hash."
+US-011,Historia,Observaciones por documento,Como analista quiero observar un documento con motivo específico para que el usuario corrija solo lo necesario.,Alta,MVP,"Observación se notifica, queda en auditoría y permite reemplazo controlado."
+US-012,Historia,Aprobación documental por dependencia,Como dependencia quiero aprobar documentos asignados para avanzar el expediente.,Alta,MVP,"Aprobación registra actor, fecha, comentario opcional y bloqueo de edición."
+EPIC-04,Épica,Firma digital y contrato,Generar contrato con datos aprobados y firma válida legalmente.,Alta,MVP,
+US-013,Historia,Generación de contrato desde plantilla,Como jurídica quiero generar contrato con datos aprobados para evitar digitación manual.,Alta,MVP,Contrato usa plantilla versionada y campos del expediente.
+US-014,Historia,Integración con proveedor de firma digital,Como usuario quiero firmar digitalmente el contrato con validez legal.,Alta,MVP,Se redirige o embebe flujo de firma; guarda comprobante y hash.
+US-015,Historia,Repositorio de documentos firmados,Como institución quiero conservar contrato y evidencias para auditoría.,Alta,MVP,"Documento firmado queda asociado al expediente, con control de acceso."
+EPIC-05,Épica,Bandejas operativas y SLA,Dar visibilidad y priorización a las 4 dependencias.,Alta,MVP,
+US-016,Historia,Bandeja por rol/dependencia,Como analista quiero ver expedientes pendientes según mi dependencia.,Alta,MVP,"Filtros por estado, SLA, fecha y tipo de trámite."
+US-017,Historia,Alertas de SLA,Como coordinador quiero recibir alertas de vencimiento para intervenir a tiempo.,Media,MVP,Alertas a 24/48h antes de vencimiento y semáforo en bandeja.
+US-018,Historia,Bitácora de auditoría,Como auditor quiero ver quién hizo qué y cuándo.,Alta,MVP,"Cada evento guarda actor, acción, timestamp, estado anterior/nuevo."
+EPIC-06,Épica,Integración legada pragmática,Conectar con planillas y credenciales sin API documentada.,Alta,MVP,
+US-019,Historia,Exportación validada a planillas,Como área de pagos quiero recibir un archivo estándar para primer pago.,Alta,MVP,"Export CSV/XLSX con validación, checksum, fecha y responsable."
+US-020,Historia,Confirmación de procesamiento de planillas,Como talento humano quiero saber si planillas aceptó o rechazó un expediente.,Media,MVP,Permite cargar archivo de respuesta o marcar resultado con motivo.
+US-021,Historia,Solicitud de credenciales,Como TI/seguridad quiero recibir datos aprobados para crear accesos.,Media,MVP,Se genera tarea con datos mínimos y estado de cumplimiento.
+EPIC-07,Épica,Comunicaciones y soporte,Reducir abandono mediante notificaciones y asistencia.,Alta,MVP,
+US-022,Historia,Notificaciones multicanal,Como usuario quiero recibir avisos por email/SMS/WhatsApp según disponibilidad.,Alta,MVP,"Plantillas para invitación, observación, firma pendiente y cierre."
+US-023,Historia,Centro de ayuda contextual,Como usuario con baja experiencia digital quiero instrucciones simples en cada paso.,Media,MVP,"Ayuda textual, ejemplos y contacto de soporte."
+US-024,Historia,Canal de ventanilla asistida,Como funcionario de soporte quiero ayudar al usuario a cargar datos con autorización.,Media,MVP,"Registra asistencia, operador y consentimiento del usuario."
+EPIC-08,Épica,Métricas y dashboard,Medir resultados operativos y políticos en 60 días.,Alta,MVP,
+US-025,Historia,Dashboard de avance ejecutivo,Como directivo quiero ver avance del piloto y resultados para rendición de cuentas.,Alta,MVP,"Muestra expedientes por estado, tiempos, abandono, completados y SLA."
+US-026,Historia,Eventos analíticos del funnel,Como PO quiero medir dónde abandonan los usuarios.,Alta,MVP,"Registra eventos de inicio, paso completado, carga fallida, observación, firma y cierre."
+US-027,Historia,Reporte de calidad documental,Como coordinador quiero identificar documentos más observados.,Media,Post-MVP,Ranking de observaciones por tipo y dependencia.
+EPIC-09,Épica,"Seguridad, privacidad y accesibilidad",Cumplir marco regulatorio y accesibilidad.,Alta,MVP,
+US-028,Historia,Control de acceso por rol,Como institución quiero restringir acceso a datos según dependencia y necesidad.,Alta,MVP,"RBAC con roles usuario, analista, coordinador, auditor, admin."
+US-029,Historia,Cifrado y retención documental,Como institución quiero proteger datos personales.,Alta,MVP,"Cifrado en tránsito/reposo, política de retención y descargas auditadas."
+US-030,Historia,Accesibilidad WCAG AA,Como usuario quiero usar el trámite con barreras mínimas.,Alta,MVP,"Contraste, navegación teclado, labels, textos claros, responsive."

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MVP Onboarding - Prototipo operativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ink: "#172033",
+              line: "#d8dee8",
+              mist: "#f4f7fb",
+              brand: "#0d9488",
+              ok: "#16845b",
+              warn: "#b45309",
+              bad: "#b42318"
+            },
+            boxShadow: {
+              panel: "0 10px 30px rgba(23, 32, 51, 0.08)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-mist text-ink antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+      <aside class="border-b border-line bg-white lg:min-h-screen lg:border-b-0 lg:border-r dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-3 px-4 py-4 lg:block lg:px-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-brand">Prototipo MVP</p>
+            <h1 class="text-xl font-bold leading-tight">Onboarding digital</h1>
+          </div>
+          <button id="menuToggle" class="icon-button lg:hidden" type="button" aria-expanded="false" aria-controls="sidebarNav" title="Abrir navegacion">
+            <i data-lucide="menu" aria-hidden="true"></i>
+            <span class="sr-only">Abrir navegacion</span>
+          </button>
+        </div>
+
+        <div id="sidebarNav" class="hidden px-3 pb-4 lg:block">
+          <label class="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500" for="roleSelect">Rol activo</label>
+          <select id="roleSelect" class="field mb-4 w-full">
+            <option value="usuario">Usuario</option>
+            <option value="analista">Analista TH</option>
+            <option value="coordinador">Coordinador</option>
+            <option value="auditor">Auditor</option>
+            <option value="admin">Admin</option>
+            <option value="juridica">Juridica</option>
+            <option value="pagos">Pagos</option>
+            <option value="ti">TI / Seguridad</option>
+          </select>
+
+          <nav id="nav" class="space-y-1" aria-label="Vistas principales"></nav>
+
+          <div class="mt-5 rounded-lg border border-line bg-mist p-3 text-sm dark:border-slate-800 dark:bg-slate-950">
+            <p class="font-semibold">Cobertura</p>
+            <p class="mt-1 text-slate-600">30 historias de usuario representadas con flujos simulados y persistencia local.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="min-w-0">
+        <header class="sticky top-0 z-20 border-b border-line bg-white/95 px-4 py-3 backdrop-blur md:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+          <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+            <div>
+              <p id="viewEyebrow" class="text-xs font-semibold uppercase tracking-wide text-brand">Bandeja operativa</p>
+              <h2 id="viewTitle" class="text-2xl font-bold leading-tight">Resumen de expedientes</h2>
+            </div>
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <label class="sr-only" for="searchInput">Buscar expediente</label>
+              <div class="relative">
+                <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                <input id="searchInput" class="field w-full pl-9 sm:w-72" type="search" placeholder="Buscar por nombre, estado o dependencia" />
+              </div>
+              <button id="resetBtn" class="secondary-button" type="button">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                Reiniciar demo
+              </button>
+              <button id="themeToggle" class="secondary-button" type="button" aria-pressed="false">
+                <i data-lucide="moon" aria-hidden="true"></i>
+                <span>Cambiar tema</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section id="app" class="px-4 py-5 md:px-6"></section>
+      </main>
+    </div>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="modalRoot"></div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
